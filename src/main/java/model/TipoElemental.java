@@ -67,7 +67,7 @@ public enum TipoElemental {
             case TREVA:
                 switch (outroTipo) {
                     case AR: return 0.5;
-                    case LUZ: return 1.5; // Lógica corrigida aqui
+                    case LUZ: return 1.5;
                     case TERRA: return 1.5;
                     default: return 1.0;
                 }

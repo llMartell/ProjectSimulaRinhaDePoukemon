@@ -6,12 +6,11 @@
 *.ipr
 *.iws
 
-# Diretórios de build do Maven/Gradle
+
 /target/
 /build/
 /bin/
 
-# Pastas e arquivos gerados pelo Maven
 .mvn/
 pom.xml.tag
 pom.xml.versionsBackup
@@ -23,7 +22,6 @@ buildNumber.properties
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-# Arquivos gerados
 *.class
 *.jar
 *.war
@@ -33,6 +31,5 @@ buildNumber.properties
 hs_err_pid*
 replay_pid*
 
-# Arquivos de IDE (outros)
 .vscode/
 .DS_Store
