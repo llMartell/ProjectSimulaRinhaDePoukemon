@@ -1,4 +1,5 @@
 package test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import model.EfeitoStatus;
@@ -41,17 +42,15 @@ public class CriaturaTest {
 
         assertEquals(alvo.getHpMax() - danoEsperado, alvo.getHpAtual(), 0.01);
     }
+
     @Test
     void deveAtualizarEfeitosChamandoTick() {
         Criatura criatura = new Criatura("Zumbi", 50, 100, 50, 10, TipoElemental.TREVA);
 
-        // Criando um efeito de status real para testar a interação
         EfeitoStatus veneno = new EfeitoStatus("Veneno", 3, 10.0, TipoEfeito.DANO_POR_TURNO);
 
-        // Aplicando o efeito na criatura
         criatura.aplicarEfeito(veneno);
 
-        // Verificando se o HP é reduzido
         double hpInicial = criatura.getHpAtual();
         criatura.atualizarEfeitos();
         assertEquals(hpInicial - 10, criatura.getHpAtual());

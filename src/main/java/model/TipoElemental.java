@@ -1,6 +1,8 @@
 package model;
 
 public enum TipoElemental {
+    //Aqui trazemos uma lista de vantagens que cada tipo elemental
+    //tem como base
     FOGO(1.2, 1.0, 1.0, 1.0),
     AGUA(1.0, 1.15, 1.0, 1.0),
     TERRA(1.0, 1.0, 1.3, 1.0),
@@ -27,51 +29,78 @@ public enum TipoElemental {
         criatura.setVelocidade((int) (criatura.getVelocidade() * velBonus));
     }
 
+    //Metodo que calcula as vantagens de um elemento sobre o outro
+    //"mas como assim???" literalmente, agua>fogo, treva>luz etc
     public double calculaVantagem(TipoElemental outroTipo) {
         switch (this) {
             case FOGO:
                 switch (outroTipo) {
-                    case AGUA: return 0.5;
-                    case TERRA: return 1.5;
-                    case AR: return 1.5;
-                    default: return 1.0;
+                    case AGUA:
+                        return 0.5;
+                    case TERRA:
+                        return 1.5;
+                    case AR:
+                        return 1.5;
+                    default:
+                        return 1.0;
                 }
             case AGUA:
                 switch (outroTipo) {
-                    case FOGO: return 1.5;
-                    case AR: return 0.5;
-                    default: return 1.0;
+                    case FOGO:
+                        return 1.5;
+                    case AR:
+                        return 0.5;
+                    default:
+                        return 1.0;
                 }
             case TERRA:
                 switch (outroTipo) {
-                    case FOGO: return 0.5;
-                    case AGUA: return 1.5;
-                    case LUZ: return 1.5;
-                    default: return 1.0;
+                    case FOGO:
+                        return 0.5;
+                    case AGUA:
+                        return 1.5;
+                    case LUZ:
+                        return 1.5;
+                    default:
+                        return 1.0;
                 }
             case AR:
                 switch (outroTipo) {
-                    case FOGO: return 0.5;
-                    case TERRA: return 0.5;
-                    case AGUA: return 1.5;
-                    case TREVA: return 1.5;
-                    default: return 1.0;
+                    case FOGO:
+                        return 0.5;
+                    case TERRA:
+                        return 1.5;
+                    case AGUA:
+                        return 1.5;
+                    case TREVA:
+                        return 0.5;
+                    default:
+                        return 1.0;
                 }
             case LUZ:
                 switch (outroTipo) {
-                    case AGUA: return 0.5;
-                    case TERRA: return 0.5;
-                    case TREVA: return 1.5;
-                    default: return 1.0;
+                    case AGUA:
+                        return 0.5;
+                    case TERRA:
+                        return 0.5;
+                    case TREVA:
+                        return 0.5;
+                    default:
+                        return 1.0;
                 }
             case TREVA:
                 switch (outroTipo) {
-                    case AR: return 0.5;
-                    case LUZ: return 1.5;
-                    case TERRA: return 1.5;
-                    default: return 1.0;
+                    case AR:
+                        return 0.5;
+                    case LUZ:
+                        return 1.5;
+                    case TERRA:
+                        return 0.5;
+                    default:
+                        return 1.0;
                 }
-            default: return 1.0;
+            default:
+                return 1.0;
         }
     }
 }
