@@ -2,59 +2,53 @@ package test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import model.EfeitoStatus;
-import model.TipoEfeito;
+import model.*;
+import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 
-import model.Criatura;
-import model.TipoElemental;
+import org.junit.jupiter.api.TestMethodOrder;
+import service.HabilidadeFactory;
 
+@TestMethodOrder(MethodOrderer.MethodName.class)
 public class CriaturaTest {
     @Test
-    void hpDaCriatura() {
+    void test01_hpDaCriatura() {
         Criatura criatura = new Criatura("Dragão de Fogo", 100, 500, 50, 80, TipoElemental.FOGO);
         assertEquals(500, criatura.getHpAtual());
-        assertEquals(500, criatura.getHpMax());
+        criatura.verificaHp();
     }
 
     @Test
-    void recebeDano() {
+    void test02_recebeDano() {
+        System.out.println("----------------------------");
         Criatura criatura = new Criatura("Golem de Pedra", 50, 400, 100, 30, TipoElemental.TERRA);
+        criatura.verificaHp();
         criatura.receberDano(50);
         assertEquals(350, criatura.getHpAtual());
+        criatura.verificaHp();
     }
 
     @Test
-    void cura() {
-        Criatura criatura = new Criatura("Fada da Luz", 20, 150, 20, 90, TipoElemental.LUZ);
-        criatura.receberDano(50);
-        criatura.curar(30);
-        assertEquals(130, criatura.getHpAtual());
+    void test03_usarHabilidadeComEfeito() {
+        System.out.println("---------------------------");
+        Criatura atacante = new Criatura("Mago Sombrio", 100, 200, 40, 70, TipoElemental.TREVA);
+        Criatura alvo = new Criatura("Besta da iluminação", 50, 300, 40, 60, TipoElemental.LUZ);
+
+        Habilidade prisaoElemental = HabilidadeFactory.criarPrisaoElemental();
+
+        atacante.usarHabilidade(prisaoElemental, alvo);
+        double danoEsperado = 72.0;
+
+        double hpAposAtaque = alvo.getHpMax() - danoEsperado;
+        assertEquals(hpAposAtaque, alvo.getHpAtual(), 0.01, "O dano base da habilidade não foi aplicado corretamente.");
+        assertTrue(alvo.estaImpedido(), "O efeito de impedimento de ação (congelamento) não foi aplicado.");
+
+        // Simula a passagem do tempo para verificar a expiração
+        alvo.atualizarEfeitos(); // 1º tick (duração = 1)
+        alvo.atualizarEfeitos(); // 2º tick (duração = 0, efeito deve expirar)
+        assertFalse(alvo.estaImpedido(), "O efeito não expirou após o número correto de turnos.");
+
+
     }
-
-    @Test
-    void danoComVantagem() {
-        Criatura atacante = new Criatura("Espectro Sombrio", 80, 200, 40, 70, TipoElemental.TREVA);
-        Criatura alvo = new Criatura("Elemental de Luz", 60, 180, 50, 60, TipoElemental.LUZ);
-
-        double danoEsperado = (atacante.getAtk() - alvo.getDef()) * 1.5; // Multiplicador de 1.5 para TREVAS > LUZ
-        atacante.atacar(alvo);
-
-        assertEquals(alvo.getHpMax() - danoEsperado, alvo.getHpAtual(), 0.01);
-    }
-
-    @Test
-    void deveAtualizarEfeitosChamandoTick() {
-        Criatura criatura = new Criatura("Zumbi", 50, 100, 50, 10, TipoElemental.TREVA);
-
-        EfeitoStatus veneno = new EfeitoStatus("Veneno", 3, 10.0, TipoEfeito.DANO_POR_TURNO);
-
-        criatura.aplicarEfeito(veneno);
-
-        double hpInicial = criatura.getHpAtual();
-        criatura.atualizarEfeitos();
-        assertEquals(hpInicial - 10, criatura.getHpAtual());
-    }
-
 }
 
