@@ -8,7 +8,7 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.MethodName.class)
 public class GerenciadorEfeitoTest {
@@ -33,6 +33,7 @@ public class GerenciadorEfeitoTest {
         EfeitoStatus impedimento = new EfeitoStatus("Impedimento", 3, 0, TipoEfeito.IMPEDIR_ACAO);
         criatura.aplicarEfeito(impedimento);
         criatura.atualizarEfeitos();
+        assertTrue(criatura.estaImpedido(), "Está impedido");
     }
 
     @Test
@@ -42,6 +43,7 @@ public class GerenciadorEfeitoTest {
         EfeitoStatus impedimento = new EfeitoStatus("Impedimento", 3, 0, TipoEfeito.IMPEDIR_ACAO);
         criatura.aplicarEfeito(impedimento);
         criatura.removerEfeito(impedimento);
+        assertFalse(criatura.estaImpedido(), "O efeito não foi removido corretamente.");
     }
 
     @Test

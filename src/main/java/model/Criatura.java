@@ -143,8 +143,18 @@ public class Criatura {
 
     //Limpou o efeito de status
     public void removerEfeito(EfeitoStatus efeito) {
-        efeitosAtivos.remove(efeito);
-        System.out.println(nome + " teve o efeito " + efeito.getNome() + " removido");
+        // Itera sobre a lista de efeitos ativos
+        Iterator<EfeitoStatus> it = efeitosAtivos.iterator();
+        while (it.hasNext()) {
+            EfeitoStatus e = it.next();
+
+            // Verifica se o nome do efeito ativo é o mesmo do efeito que queremos remover
+            if (e.getNome().equals(efeito.getNome())) {
+                it.remove();
+                System.out.println(nome + " teve o efeito " + e.getNome() + " removido.");
+                return;
+            }
+        }
     }
 
     public TipoElemental getTipoElemental() {
