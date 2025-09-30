@@ -27,7 +27,7 @@ public class BatalhaService {
     );
 
     public void iniciarBatalha() {
-        System.out.println("--- SIMULADOR INTERATIVO DE BATALHA ---");
+        System.out.println("--- SIMULADOR DE BATALHA ---");
 
         this.jogador1 = selecionarCriatura(1);
         System.out.println("Jogador 1 escolheu: " + jogador1.getNome());
@@ -110,7 +110,7 @@ public class BatalhaService {
             return;
         }
 
-        // Escolha da Ação (1=Habilidade/Ataque, 2=Usar Item, 3=FUGIR)
+        // Escolha da Ação (1=Habilidade/Ataque, 2=Usar Item, 3=Fugir)
         int acao = -1;
         while (acao < 1 || acao > 3) {
             System.out.print("Escolha a ação: 1) Habilidade/Ataque | 2) Usar Item | 3) FUGIR: ");

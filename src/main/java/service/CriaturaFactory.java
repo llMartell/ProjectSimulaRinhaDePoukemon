@@ -20,7 +20,6 @@ public class CriaturaFactory {
         );
     }
     public static Criatura criarDraconico() {
-        // Atribui habilidades de FOGO e CURA
         List<Habilidade> habilidades = Arrays.asList(
                 HabilidadeFactory.criarChamaDoPesadelo()
         );

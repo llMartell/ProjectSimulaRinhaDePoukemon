@@ -116,7 +116,6 @@ public class Criatura {
     public void aplicarEfeito(EfeitoStatus efeito) {
         for (EfeitoStatus e : efeitosAtivos) {
             if (e.getNome().equals(efeito.getNome())) {
-                // Removeu a print para evitar o 'clutter' no log
                 return;
             }
         }
@@ -149,12 +148,10 @@ public class Criatura {
 
     //Limpou o efeito de status
     public void removerEfeito(EfeitoStatus efeito) {
-        // Itera sobre a lista de efeitos ativos
         Iterator<EfeitoStatus> it = efeitosAtivos.iterator();
         while (it.hasNext()) {
             EfeitoStatus e = it.next();
 
-            // Verifica se o nome do efeito ativo é o mesmo do efeito que queremos remover
             if (e.getNome().equals(efeito.getNome())) {
                 it.remove();
                 System.out.println(nome + " teve o efeito " + e.getNome() + " removido.");
