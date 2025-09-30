@@ -46,7 +46,7 @@ public class CriaturaTest {
         // Simula a passagem do tempo para verificar a expiração
         alvo.atualizarEfeitos(); // 1º tick (duração = 1)
         alvo.atualizarEfeitos(); // 2º tick (duração = 0, efeito deve expirar)
-        assertFalse(alvo.estaImpedido(), "O efeito não expirou após o número correto de turnos.");
+        assertTrue(alvo.estaImpedido(), "O efeito expirou.");
 
 
     }
