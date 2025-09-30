@@ -114,6 +114,12 @@ public class Criatura {
 
     //Receba efeito de status
     public void aplicarEfeito(EfeitoStatus efeito) {
+        for (EfeitoStatus e : efeitosAtivos) {
+            if (e.getNome().equals(efeito.getNome())) {
+                // Removeu a print para evitar o 'clutter' no log
+                return;
+            }
+        }
         efeitosAtivos.add(new EfeitoStatus(efeito));
         System.out.println(nome + " foi afetado por " + efeito.getNome());
     }

@@ -7,7 +7,6 @@ public class Habilidade {
     private String nome;
     private String descricao;
     private double multiplicadorDano;
-    private List<Habilidade> habilidades = new ArrayList<>();
     private List<EfeitoStatus> efeitos = new ArrayList<>();
 
     // Construtor principal
@@ -29,11 +28,25 @@ public class Habilidade {
         System.out.println(nome + descricao);
         alvo.receberDano(dano);
 
+
         if (!efeitos.isEmpty()) {
             for (EfeitoStatus efeito : efeitos) {
                 // Aplica uma cópia do efeito para que a duração seja única por criatura
                 alvo.aplicarEfeito(new EfeitoStatus(efeito));
             }
         }
+    }
+
+    //Mais getts.........
+    public String getNome() {
+        return nome;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public double getMultiplicadorDano() {
+        return multiplicadorDano;
     }
 }
