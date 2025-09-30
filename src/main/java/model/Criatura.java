@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+
 import service.CalculadoraElemental;
+
+import java.util.Map;
+import java.util.HashMap;
 
 public class Criatura {
 
@@ -17,9 +21,10 @@ public class Criatura {
     private TipoElemental tipoElemental;
     private List<EfeitoStatus> efeitosAtivos = new ArrayList<>();
     private List<Habilidade> habilidades = new ArrayList<>();
+    private Map<Item, Integer> inventario = new HashMap<>();
 
     //Construtor
-    public Criatura(String nome, double atk, double hp, int def, int velocidade, TipoElemental tipoElemental,List<Habilidade> habilidades) {
+    public Criatura(String nome, double atk, double hp, int def, int velocidade, TipoElemental tipoElemental, List<Habilidade> habilidades) {
         this.nome = nome;
         this.atk = atk;
         this.hpMax = hp;
@@ -29,9 +34,39 @@ public class Criatura {
         this.tipoElemental = tipoElemental;
         this.habilidades = (habilidades != null) ? habilidades : new ArrayList<>();
     }
+
     //Construtor Auxiliar, serve SOMENTE para criar criaturas que não TEM habilidades especiais
     public Criatura(String nome, double atk, double hp, int def, int velocidade, TipoElemental tipoElemental) {
         this(nome, atk, hp, def, velocidade, tipoElemental, Collections.emptyList());
+    }
+
+    public void adicionarItem(Item item, int quantidade) {
+        inventario.put(item, inventario.getOrDefault(item, 0) + quantidade);
+    }
+
+    public void usarItem(Item item) {
+        // Checha quantia e chama o item
+        if (inventario.containsKey(item) && inventario.get(item) > 0) {
+            item.usar(this);
+            inventario.put(item, inventario.get(item) - 1);
+        } else {
+            System.out.println("Inventário: Item " + item.getNome() + " esgotado ou não encontrado.");
+        }
+    }
+
+    public void exibirInventario() {
+        System.out.println("\n--- INVENTÁRIO de " + nome + " ---");
+        if (inventario.isEmpty()) {
+            System.out.println("Inventário vazio.");
+            return;
+        }
+        for (Map.Entry<Item, Integer> entry : inventario.entrySet()) {
+            Item item = entry.getKey();
+            int quantidade = entry.getValue();
+            // Exibindo nome, quantidade e descrição para o usuário:
+            System.out.println("- " + item.getNome() + " (x" + quantidade + ") - Efeito: " + item.getDescricao());
+        }
+        System.out.println("---------------------------------");
     }
 
     //Literalmente, metodo pra descer o peão no soco
@@ -49,7 +84,7 @@ public class Criatura {
     //Aqui é onde o TheoryCraft é feito, o quanto seu amiguinho colorido vai dar de dano
     public double calcularDano(Criatura outraCriatura) {
         double vantagem;
-        vantagem = CalculadoraElemental.calculaVantagem(this.tipoElemental,outraCriatura.getTipoElemental());
+        vantagem = CalculadoraElemental.calculaVantagem(this.tipoElemental, outraCriatura.getTipoElemental());
         double danoBase = Math.max(1, this.atk - outraCriatura.def);
         return danoBase * vantagem;
     }
@@ -169,6 +204,7 @@ public class Criatura {
     public void setVelocidade(int velocidade) {
         this.velocidade = velocidade;
     }
+
     public List<Habilidade> getHabilidades() {
         return habilidades;
     }

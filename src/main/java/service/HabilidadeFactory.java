@@ -19,7 +19,7 @@ public class HabilidadeFactory {
         );
     }
 
-    // ---  PRISÃO DE GELO (Impedimento de Ação) ---
+    // ---  Prisão Elemental (Impedimento de Ação) ---
     public static Habilidade criarPrisaoElemental() {
         EfeitoStatus aprisionado = new EfeitoStatus("aprisionado", 2, 0.0, TipoEfeito.IMPEDIR_ACAO);
 

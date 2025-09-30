@@ -4,7 +4,7 @@ import model.Criatura;
 import model.EfeitoStatus;
 
 public class GerenciadorEfeitos {
-    // Método que aplica o efeito à criatura. A lógica varia de acordo com o tipo.
+    // Método que aplica o efeito à criatura. A lógica muda de acordo com o tipo.
     public static void aplicaEfeito(EfeitoStatus efeitoStatus, Criatura alvo) {
         switch (efeitoStatus.getTipo()) {
             case DANO_POR_TURNO:

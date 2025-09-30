@@ -28,25 +28,25 @@ public class EfeitoStatus {
     public String getNome() {
         return nome;
     }
-
+    //Só serve pra acessar o tipo de efeito de status
     public TipoEfeito getTipo() {
         return tipo;
     }
-    // NOVO MÉTODO 1: O serviço precisa acessar o valor do efeito
+    // Só serve pra acessar o valor(o dano) msm
     public double getValor() {
         return valor;
     }
 
-    // NOVO MÉTODO 2: Permite que o serviço reduza a duração do efeito
+    //Permite que o serviço reduza a duração do efeito
     public void reduzirDuracao() {
         this.duracao--;
     }
 
-    // MÉTODO MODIFICADO: Apenas chama o serviço
+    //Apenas chama o serviço
     public void tick(Criatura alvo) {
         GerenciadorEfeitos.aplicaEfeito(this, alvo);
     }
-    // Método para verificar se o efeito já terminou sua duração
+    // É fih, cabou a graça
     public boolean expirou() {
         return duracao <= 0;
     }
