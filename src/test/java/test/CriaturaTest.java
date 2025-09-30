@@ -13,7 +13,7 @@ import service.HabilidadeFactory;
 public class CriaturaTest {
     @Test
     void test01_hpDaCriatura() {
-        Criatura criatura = new Criatura("Dragão de Fogo", 100, 500, 50, 80, TipoElemental.FOGO);
+        Criatura criatura = new Criatura("Pou Draconico", 100, 500, 50, 80, TipoElemental.FOGO);
         assertEquals(500, criatura.getHpAtual());
         criatura.verificaHp();
     }
@@ -21,7 +21,7 @@ public class CriaturaTest {
     @Test
     void test02_recebeDano() {
         System.out.println("----------------------------");
-        Criatura criatura = new Criatura("Golem de Pedra", 50, 400, 100, 30, TipoElemental.TERRA);
+        Criatura criatura = new Criatura("Pou de Pedra", 50, 400, 100, 30, TipoElemental.TERRA);
         criatura.verificaHp();
         criatura.receberDano(50);
         assertEquals(350, criatura.getHpAtual());
@@ -31,8 +31,8 @@ public class CriaturaTest {
     @Test
     void test03_usarHabilidadeComEfeito() {
         System.out.println("---------------------------");
-        Criatura atacante = new Criatura("Mago Sombrio", 100, 200, 40, 70, TipoElemental.TREVA);
-        Criatura alvo = new Criatura("Besta da iluminação", 50, 300, 40, 60, TipoElemental.LUZ);
+        Criatura atacante = new Criatura("Pou Sombrio", 100, 200, 40, 70, TipoElemental.TREVA);
+        Criatura alvo = new Criatura("Pou Iluminado", 50, 300, 40, 60, TipoElemental.LUZ);
 
         Habilidade prisaoElemental = HabilidadeFactory.criarPrisaoElemental();
 

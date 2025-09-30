@@ -19,7 +19,7 @@ public class GerenciaItemTest {
     @Test
     void test01_inventarioEItemCura() {
 
-        Criatura criatura = new Criatura("Guerreiro", 100, 500, 50, 50, TipoElemental.TERRA);
+        Criatura criatura = new Criatura("Pou Guerreiro", 100, 500, 50, 50, TipoElemental.TERRA);
         criatura.receberDano(50);
         Item pocao = ItemFactory.criarPocao();
 
@@ -34,7 +34,7 @@ public class GerenciaItemTest {
     void test06_itemBuffDeAtaque() {
         // Verifica se o buff de item modifica o atributo da criatura
         System.out.println("----------------------------");
-        Criatura criatura = new Criatura("Berserker", 100, 500, 50, 50, TipoElemental.TERRA);
+        Criatura criatura = new Criatura("Pou Berserker", 100, 500, 50, 50, TipoElemental.TERRA);
         double atkInicial = criatura.getAtk(); // 100.0
 
         Item elixirForca = ItemFactory.criarElixir(); // Buff de 20%
