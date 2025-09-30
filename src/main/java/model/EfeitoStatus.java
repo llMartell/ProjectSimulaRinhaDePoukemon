@@ -1,5 +1,7 @@
 package model;
 
+import service.GerenciadorEfeitos;
+
 public class EfeitoStatus {
     private String nome;
     private int duracao; // turnos restantes
@@ -30,28 +32,20 @@ public class EfeitoStatus {
     public TipoEfeito getTipo() {
         return tipo;
     }
-
-    // Método que aplica o efeito à criatura. A lógica varia de acordo com o tipo.
-    public void tick(Criatura alvo) {
-        switch (this.tipo) {
-            case DANO_POR_TURNO:
-                alvo.receberDano(valor);
-                System.out.println(alvo.getNome() + " sofreu " + valor + " de dano por " + this.nome + ".");
-                break;
-            case CURA_POR_TURNO:
-                alvo.curar(valor);
-                System.out.println(alvo.getNome() + " recuperou " + valor + " de HP por " + this.nome + ".");
-                break;
-            case IMPEDIR_ACAO:
-                // Este efeito não faz nada no tick, mas será verificado pelo BatalhaService.
-                System.out.println(alvo.getNome() + " está " + this.nome + " e não pode agir este turno.");
-                break;
-            default:
-                break;
-        }
-        duracao--;
+    // NOVO MÉTODO 1: O serviço precisa acessar o valor do efeito
+    public double getValor() {
+        return valor;
     }
 
+    // NOVO MÉTODO 2: Permite que o serviço reduza a duração do efeito
+    public void reduzirDuracao() {
+        this.duracao--;
+    }
+
+    // MÉTODO MODIFICADO: Apenas chama o serviço
+    public void tick(Criatura alvo) {
+        GerenciadorEfeitos.aplicaEfeito(this, alvo);
+    }
     // Método para verificar se o efeito já terminou sua duração
     public boolean expirou() {
         return duracao <= 0;
