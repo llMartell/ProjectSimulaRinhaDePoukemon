@@ -7,8 +7,10 @@ import model.TipoElemental;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
+import service.GerenciadorEfeitos;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 @TestMethodOrder(MethodOrderer.MethodName.class)
 public class GerenciadorEfeitoTest {
@@ -65,6 +67,17 @@ public class GerenciadorEfeitoTest {
         criatura.curar(30);
         criatura.verificaHp();
         assertEquals(130, criatura.getHpAtual());
+    }
+    @Test
+    void test05_testaCuraPorMockito() {
+        System.out.println("---------------------------");
+        Criatura mockCriatura = mock(Criatura.class);
+
+        EfeitoStatus regeneracao = new EfeitoStatus("Regeneração", 2, 15.0, TipoEfeito.CURA_POR_TURNO);
+
+        GerenciadorEfeitos.aplicaEfeito(regeneracao, mockCriatura);
+
+        verify(mockCriatura, times(1)).curar(15.0);
     }
 
 }
