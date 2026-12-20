@@ -15,7 +15,7 @@ O projeto foi criado para a disciplina de testes de software, então a lógica d
 
 - Java [versão: PREENCHER]
 - Maven
-- [JUnit, se for o caso]
+- JUNIT.[5.8.1]
 
 ## Como rodar
 
